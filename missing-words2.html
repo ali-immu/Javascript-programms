@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missing words</title>
+</head>
+<body>
+    <script>
+        function stringfind(senstring, recievestring) {
+    let missingwords = [];
+    
+    // Split both sentences into arrays of words
+    let sendstringlen = senstring.split(" ");
+    let sendstrrecievestringleninglen = recievestring.split(" ");
+
+    // 1. Loop through the original sentence's word array (using < instead of <=)
+    for (let i = 0; i < sendstringlen.length; i++) {
+        
+        // 2. Grab the word from the array, not the raw string
+        let currentword = sendstringlen[i]; 
+        
+        // Check if the received string includes this word
+        if (!recievestring.includes(currentword)) {
+            missingwords.push(currentword);
+        }
+    }
+    
+    return missingwords;
+}
+
+console.log(stringfind("I am imran ali", "am ali")); 
+// Output: [ 'I', 'imran' ]
+    </script>
+</body>
+</html>

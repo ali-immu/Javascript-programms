@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing book</title>
+</head>
+<body>
+    <script>
+        function pageCount(n, p) {
+    // Calculate pages from the front
+    let fromFront = Math.floor(p / 2);
+    
+    // Calculate pages from the back
+    let fromBack = Math.floor((n - p) / 2);
+    
+    // Return the minimum of the two
+    return Math.min(fromFront, fromBack);
+}
+
+// Example usage:
+console.log(pageCount(6, 2)); // Output: 1
+console.log(pageCount(5, 4)); // Output: 0
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function minOperations(str1, str2) {
+    let n = str1.length;
+    let m = str2.length;
+    
+    // Step 1: Find the length of the Longest Common Subsequence (LCS)
+    let dp = Array(n + 1).fill(0).map(() => Array(m + 1).fill(0));
+    
+    for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= m; j++) {
+            if (str1[i - 1] === str2[j - 1]) {
+                dp[i][j] = 1 + dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            }
+        }
+    }
+    
+    let lcsLength = dp[n][m];
+    
+    // Step 2: Calculate deletions and insertions
+    // Deletions = total characters in str1 minus those in the LCS
+    let deletions = n - lcsLength;
+    
+    // Insertions = total characters in str2 minus those in the LCS
+    let insertions = m - lcsLength;
+    
+    return {
+        deletions: deletions,
+        insertions: insertions,
+        totalOperations: deletions + insertions
+    };
+}
+
+// Example usage:
+let str1 = "abcd";
+let str2 = "anc";
+console.log(minOperations(str1, str2)); 
+// Output: { deletions: 2, insertions: 1, totalOperations: 3 }
+// Explanation: Delete 'b' and 'd' from "abcd" -> "ac", then insert 'n' -> "anc".
+
+
+
+
+function minOperationsOptimized(str3, str4) {
+    let n = str3.length;
+    let m = str4.length;
+    
+    // We only need two rows: 'prev' for row i-1 and 'curr' for row i
+    let prev = new Array(m + 1).fill(0);
+    let curr = new Array(m + 1).fill(0);
+    
+    for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= m; j++) {
+            if (str3[i - 1] === str4[j - 1]) {
+                curr[j] = 1 + prev[j - 1];
+            } else {
+                curr[j] = Math.max(prev[j], curr[j - 1]);
+            }
+        }
+        
+        // Swap 'prev' and 'curr' references for the next iteration
+        let temp = prev;
+        prev = curr;
+        curr = temp;
+    }
+    
+    // After the loop finishes, the last computed row is stored in 'prev'
+    let lcsLength = prev[m];
+    
+    let deletions = n - lcsLength;
+    let insertions = m - lcsLength;
+    
+    return {
+        deletions: deletions,
+        insertions: insertions,
+        totalOperations: deletions + insertions
+    };
+}
+
+// Example usage:
+let str3 = "heap";
+let str4 = "pea";
+console.log(minOperationsOptimized(str3, str4)); 
+// Output: { deletions: 2, insertions: 1, totalOperations: 3 }
+    </script>
+</body>
+</html>

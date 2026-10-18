@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max repeating char</title>
+</head>
+<body>
+    <script>
+        function maxChar(str) {
+            let obj = {};
+            let mchar = "";
+            let max = 0;
+            for(chr of str) {
+                obj[chr] =  (obj[chr] || 0) + 1;
+                if(obj[chr] > max) {
+                    max = obj[chr];
+                    mchar = chr;
+                }
+            }
+            return mchar;
+        }
+        console.log(maxChar("Imran Ali"));
+        
+    </script>
+</body>
+</html>

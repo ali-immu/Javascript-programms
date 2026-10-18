@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Separate numbers</title>
+</head>
+<body>
+    <script>
+        function separateNumbers(s) {
+    let n = s.length;
+    
+    // A single digit or a string starting with '0' cannot be valid
+    if (n <= 1 || s[0] === '0') {
+        console.log("NO");
+        return;
+    }
+    
+    // The first number can be at most half the length of the string
+    for (let i = 1; i <= Math.floor(n / 2); i++) {
+        // Extract the first number as a BigInt to handle large numbers safely
+        let subString = s.substring(0, i);
+        let firstNum = BigInt(subString);
+        let currentNum = firstNum;
+        let builtString = currentNum.toString();
+        
+        // Build the sequence until its length matches or exceeds the input string
+        while (builtString.length < n) {
+            currentNum++;
+            builtString += currentNum.toString();
+        }
+        
+        // Check if the constructed string matches the original string
+        if (builtString === s) {
+            console.log("YES " + firstNum.toString());
+            return;
+        }
+    }
+    
+    console.log("NO");
+}
+separateNumbers("1234");
+separateNumbers("91011");
+separateNumbers("99100");
+separateNumbers("101103");
+separateNumbers("0");
+    </script>
+</body>
+</html>

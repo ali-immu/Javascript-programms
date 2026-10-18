@@ -18,6 +18,19 @@ console.log(4 - "-2"); //return 6 because 4-(-2) = 4 + 2 = 6
 console.log("5"-"2"); // return 3 convert string to number
 console.log("10" * "2"); //return 20
 console.log("8" / "2"); return 4
+console.log(NaN == NaN); // false because NaN is not equal to anything, including itself
+console.log(NaN === NaN); // false because NaN is not equal to anything, including itself
+
+const set = new Set();
+const set2 = new Set();
+set.add(NaN);
+set2.add(NaN);
+console.log(set === set2);
+set.add(NaN);
+set.add(NaN);
+console.log(set.has(NaN)); // true because Set considers NaN to be the same as NaN
+console.log(set.size); // 1
+console.log(set + set2); // NaN because Set is not a number, so the + operator will coerce it to NaN
 
 
 
