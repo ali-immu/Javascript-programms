@@ -53,6 +53,19 @@
         console.log(Object.getOwnPropertySymbols(person));
         console.log(`The cloned person object using Object.assign is`, Object.assign({}, person));
         
+
+        const obj = {
+            a:undefined,
+            b:null,
+            c:0,
+            d:4
+        }
+        const {
+            a = 10,
+            b=20,c=30,d=40
+        } = obj;
+        console.log(a,b,c,d);
+        
     </script>
 </body>
 </html>
